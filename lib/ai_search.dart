@@ -1,8 +1,10 @@
 export 'package:ai_search/api/ai_search_api.dart';
+export 'package:ai_search/api/summary_denied_exception.dart';
 export 'package:ai_search/helpers/tsid_generator.dart';
 export 'package:ai_search/models/balance/balance_response.dart';
 export 'package:ai_search/models/chats/chat_history_response_model.dart';
 export 'package:ai_search/models/folders/search_folders_model.dart';
+export 'package:ai_search/models/quota/free_summary_quota.dart';
 export 'package:ai_search/models/search/requests/perform_search_request_model.dart';
 export 'package:ai_search/models/search/response/search_results_response.dart';
 export 'package:ai_search/models/tools/tools_response_model.dart';

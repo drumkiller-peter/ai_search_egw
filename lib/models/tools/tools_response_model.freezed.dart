@@ -286,7 +286,9 @@ as List<ToolsModel>?,
 /// @nodoc
 mixin _$ToolsModel {
 
- String? get id; String? get name; String? get description; double? get inputPricePerMillion; double? get outputPricePerMillion;
+ String? get id; String? get name; String? get description; double? get inputPricePerMillion; double? get outputPricePerMillion;/// A free tool: a signed-in account can use it at any balance, up to its
+/// daily free summary allowance.
+ bool? get isFree;
 /// Create a copy of ToolsModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -299,16 +301,16 @@ $ToolsModelCopyWith<ToolsModel> get copyWith => _$ToolsModelCopyWithImpl<ToolsMo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ToolsModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.inputPricePerMillion, inputPricePerMillion) || other.inputPricePerMillion == inputPricePerMillion)&&(identical(other.outputPricePerMillion, outputPricePerMillion) || other.outputPricePerMillion == outputPricePerMillion));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ToolsModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.inputPricePerMillion, inputPricePerMillion) || other.inputPricePerMillion == inputPricePerMillion)&&(identical(other.outputPricePerMillion, outputPricePerMillion) || other.outputPricePerMillion == outputPricePerMillion)&&(identical(other.isFree, isFree) || other.isFree == isFree));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,description,inputPricePerMillion,outputPricePerMillion);
+int get hashCode => Object.hash(runtimeType,id,name,description,inputPricePerMillion,outputPricePerMillion,isFree);
 
 @override
 String toString() {
-  return 'ToolsModel(id: $id, name: $name, description: $description, inputPricePerMillion: $inputPricePerMillion, outputPricePerMillion: $outputPricePerMillion)';
+  return 'ToolsModel(id: $id, name: $name, description: $description, inputPricePerMillion: $inputPricePerMillion, outputPricePerMillion: $outputPricePerMillion, isFree: $isFree)';
 }
 
 
@@ -319,7 +321,7 @@ abstract mixin class $ToolsModelCopyWith<$Res>  {
   factory $ToolsModelCopyWith(ToolsModel value, $Res Function(ToolsModel) _then) = _$ToolsModelCopyWithImpl;
 @useResult
 $Res call({
- String? id, String? name, String? description, double? inputPricePerMillion, double? outputPricePerMillion
+ String? id, String? name, String? description, double? inputPricePerMillion, double? outputPricePerMillion, bool? isFree
 });
 
 
@@ -336,14 +338,15 @@ class _$ToolsModelCopyWithImpl<$Res>
 
 /// Create a copy of ToolsModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? name = freezed,Object? description = freezed,Object? inputPricePerMillion = freezed,Object? outputPricePerMillion = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? name = freezed,Object? description = freezed,Object? inputPricePerMillion = freezed,Object? outputPricePerMillion = freezed,Object? isFree = freezed,}) {
   return _then(_self.copyWith(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,inputPricePerMillion: freezed == inputPricePerMillion ? _self.inputPricePerMillion : inputPricePerMillion // ignore: cast_nullable_to_non_nullable
 as double?,outputPricePerMillion: freezed == outputPricePerMillion ? _self.outputPricePerMillion : outputPricePerMillion // ignore: cast_nullable_to_non_nullable
-as double?,
+as double?,isFree: freezed == isFree ? _self.isFree : isFree // ignore: cast_nullable_to_non_nullable
+as bool?,
   ));
 }
 
@@ -428,10 +431,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? id,  String? name,  String? description,  double? inputPricePerMillion,  double? outputPricePerMillion)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? id,  String? name,  String? description,  double? inputPricePerMillion,  double? outputPricePerMillion,  bool? isFree)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ToolsModel() when $default != null:
-return $default(_that.id,_that.name,_that.description,_that.inputPricePerMillion,_that.outputPricePerMillion);case _:
+return $default(_that.id,_that.name,_that.description,_that.inputPricePerMillion,_that.outputPricePerMillion,_that.isFree);case _:
   return orElse();
 
 }
@@ -449,10 +452,10 @@ return $default(_that.id,_that.name,_that.description,_that.inputPricePerMillion
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? id,  String? name,  String? description,  double? inputPricePerMillion,  double? outputPricePerMillion)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? id,  String? name,  String? description,  double? inputPricePerMillion,  double? outputPricePerMillion,  bool? isFree)  $default,) {final _that = this;
 switch (_that) {
 case _ToolsModel():
-return $default(_that.id,_that.name,_that.description,_that.inputPricePerMillion,_that.outputPricePerMillion);case _:
+return $default(_that.id,_that.name,_that.description,_that.inputPricePerMillion,_that.outputPricePerMillion,_that.isFree);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -469,10 +472,10 @@ return $default(_that.id,_that.name,_that.description,_that.inputPricePerMillion
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? id,  String? name,  String? description,  double? inputPricePerMillion,  double? outputPricePerMillion)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? id,  String? name,  String? description,  double? inputPricePerMillion,  double? outputPricePerMillion,  bool? isFree)?  $default,) {final _that = this;
 switch (_that) {
 case _ToolsModel() when $default != null:
-return $default(_that.id,_that.name,_that.description,_that.inputPricePerMillion,_that.outputPricePerMillion);case _:
+return $default(_that.id,_that.name,_that.description,_that.inputPricePerMillion,_that.outputPricePerMillion,_that.isFree);case _:
   return null;
 
 }
@@ -484,7 +487,7 @@ return $default(_that.id,_that.name,_that.description,_that.inputPricePerMillion
 @JsonSerializable()
 
 class _ToolsModel implements ToolsModel {
-  const _ToolsModel({this.id, this.name, this.description, this.inputPricePerMillion, this.outputPricePerMillion});
+  const _ToolsModel({this.id, this.name, this.description, this.inputPricePerMillion, this.outputPricePerMillion, this.isFree});
   factory _ToolsModel.fromJson(Map<String, dynamic> json) => _$ToolsModelFromJson(json);
 
 @override final  String? id;
@@ -492,6 +495,9 @@ class _ToolsModel implements ToolsModel {
 @override final  String? description;
 @override final  double? inputPricePerMillion;
 @override final  double? outputPricePerMillion;
+/// A free tool: a signed-in account can use it at any balance, up to its
+/// daily free summary allowance.
+@override final  bool? isFree;
 
 /// Create a copy of ToolsModel
 /// with the given fields replaced by the non-null parameter values.
@@ -506,16 +512,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ToolsModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.inputPricePerMillion, inputPricePerMillion) || other.inputPricePerMillion == inputPricePerMillion)&&(identical(other.outputPricePerMillion, outputPricePerMillion) || other.outputPricePerMillion == outputPricePerMillion));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ToolsModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.inputPricePerMillion, inputPricePerMillion) || other.inputPricePerMillion == inputPricePerMillion)&&(identical(other.outputPricePerMillion, outputPricePerMillion) || other.outputPricePerMillion == outputPricePerMillion)&&(identical(other.isFree, isFree) || other.isFree == isFree));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,description,inputPricePerMillion,outputPricePerMillion);
+int get hashCode => Object.hash(runtimeType,id,name,description,inputPricePerMillion,outputPricePerMillion,isFree);
 
 @override
 String toString() {
-  return 'ToolsModel(id: $id, name: $name, description: $description, inputPricePerMillion: $inputPricePerMillion, outputPricePerMillion: $outputPricePerMillion)';
+  return 'ToolsModel(id: $id, name: $name, description: $description, inputPricePerMillion: $inputPricePerMillion, outputPricePerMillion: $outputPricePerMillion, isFree: $isFree)';
 }
 
 
@@ -526,7 +532,7 @@ abstract mixin class _$ToolsModelCopyWith<$Res> implements $ToolsModelCopyWith<$
   factory _$ToolsModelCopyWith(_ToolsModel value, $Res Function(_ToolsModel) _then) = __$ToolsModelCopyWithImpl;
 @override @useResult
 $Res call({
- String? id, String? name, String? description, double? inputPricePerMillion, double? outputPricePerMillion
+ String? id, String? name, String? description, double? inputPricePerMillion, double? outputPricePerMillion, bool? isFree
 });
 
 
@@ -543,14 +549,15 @@ class __$ToolsModelCopyWithImpl<$Res>
 
 /// Create a copy of ToolsModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? name = freezed,Object? description = freezed,Object? inputPricePerMillion = freezed,Object? outputPricePerMillion = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? name = freezed,Object? description = freezed,Object? inputPricePerMillion = freezed,Object? outputPricePerMillion = freezed,Object? isFree = freezed,}) {
   return _then(_ToolsModel(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,inputPricePerMillion: freezed == inputPricePerMillion ? _self.inputPricePerMillion : inputPricePerMillion // ignore: cast_nullable_to_non_nullable
 as double?,outputPricePerMillion: freezed == outputPricePerMillion ? _self.outputPricePerMillion : outputPricePerMillion // ignore: cast_nullable_to_non_nullable
-as double?,
+as double?,isFree: freezed == isFree ? _self.isFree : isFree // ignore: cast_nullable_to_non_nullable
+as bool?,
   ));
 }
 

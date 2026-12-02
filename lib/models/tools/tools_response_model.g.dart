@@ -22,6 +22,7 @@ _ToolsModel _$ToolsModelFromJson(Map<String, dynamic> json) => _ToolsModel(
   description: json['description'] as String?,
   inputPricePerMillion: (json['inputPricePerMillion'] as num?)?.toDouble(),
   outputPricePerMillion: (json['outputPricePerMillion'] as num?)?.toDouble(),
+  isFree: json['isFree'] as bool?,
 );
 
 Map<String, dynamic> _$ToolsModelToJson(_ToolsModel instance) =>
@@ -31,4 +32,5 @@ Map<String, dynamic> _$ToolsModelToJson(_ToolsModel instance) =>
       'description': instance.description,
       'inputPricePerMillion': instance.inputPricePerMillion,
       'outputPricePerMillion': instance.outputPricePerMillion,
+      'isFree': instance.isFree,
     };

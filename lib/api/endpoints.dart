@@ -10,4 +10,5 @@ class Endpoints {
   static const String tools = "tools";
   static const String version = "version";
   static const String summary = "summary";
+  static const String freeSummaryQuota = "free-summary-quota";
 }

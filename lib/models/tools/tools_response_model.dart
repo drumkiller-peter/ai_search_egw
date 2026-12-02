@@ -20,6 +20,10 @@ abstract class ToolsModel with _$ToolsModel {
     String? description,
     double? inputPricePerMillion,
     double? outputPricePerMillion,
+
+    /// A free tool: a signed-in account can use it at any balance, up to its
+    /// daily free summary allowance.
+    bool? isFree,
   }) = _ToolsModel;
 
   factory ToolsModel.fromJson(Map<String, dynamic> json) =>
